@@ -32,9 +32,9 @@ Example:
 `,blue         number(3) not null)`
 
 `table wells(`
- `id           number(10) not null primary key`
-`,welltype_id  number(2)`
-`,point        mdsys.sdo_geometry not null)`
+ `id number(10) not null primary key`
+ `,welltype_id number(2)`
+`,point mdsys.sdo_geometry not null)`
 
 `alter table wells add constraint foreign key wll_wte_fk welltype_id references welltypes(id)`
 
@@ -66,11 +66,11 @@ foreign key of g1d_id referring to grid_1dd(id)
 Make sure to store the data in another schema than the user in QGIS is using to consult the data (by giving select grants)
 In this QGIS selection schema Views are used, with the same name appended with '_ACTUAL' with a join to visualize the timeseries using the referred geometry.
 
-`> create or replace view GRID_1DD_MONTHLY_RAIN_ACTUAL as`
-`> SELECT id, corr_cell, r.*`
-`>   FROM schema_name.grid_1dd, schema_name.grid_1dd_monthly_rain r`
-`>  WHERE id     = r.g1d_id`
-`>    AND r.year = to_number(to_char(sysdate - 33),'YYYY')`
+` create or replace view GRID_1DD_MONTHLY_RAIN_ACTUAL as`
+` SELECT id, corr_cell, r.*`
+`   FROM schema_name.grid_1dd, schema_name.grid_1dd_monthly_rain r`
+` WHERE id     = r.g1d_id`
+`   AND r.year = to_number(to_char(sysdate - 33),'YYYY')`
 
 QGIS requires an entry in the USER_SDO_GEOM_METADATA system table in order to visualise this view.
 You can create this record as QGIS selection user:
