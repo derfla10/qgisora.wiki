@@ -24,19 +24,19 @@ The fields red, green and blue are of number(3).
 The application will reveal the lookup table using the foreign key existence and the field 'red'
 
 Example:
-table welltypes(
- id           number(2) not null primary key
-,description  varchar2(60)
-,red          number(3) not null
-,green        number(3) not null
-,blue         number(3) not null)
+`table welltypes(`
+ `id           number(2) not null primary key`
+`,description  varchar2(60)`
+`,red          number(3) not null`
+`,green        number(3) not null`
+`,blue         number(3) not null)`
 
-table wells(
- id           number(10) not null primary key
-,welltype_id  number(2)
-,point        mdsys.sdo_geometry not null)
+`table wells(`
+ `id           number(10) not null primary key`
+`,welltype_id  number(2)`
+`,point        mdsys.sdo_geometry not null)`
 
-alter table wells add constraint foreign key wll_wte_fk welltype_id references welltypes(id)
+`alter table wells add constraint foreign key wll_wte_fk welltype_id references welltypes(id)`
 
 # Time series convention
 
