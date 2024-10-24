@@ -83,4 +83,4 @@ The application will default for visualising data to a selected column, and clas
   * to minus thirty three days from system date for monthly data (convention MM)
   * to minus thirteen days from system date for 10 daily data (convention MMTT where TT is 01,11,21)
 
-# Note that Table and Column names should not be quoted or use other characters than the 26 base Latin characters and/or numbers 0 to 10.
+### Note that Table and Column names should not be quoted or use other characters than the 26 base Latin characters and/or numbers 0 to 10.
